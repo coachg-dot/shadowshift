@@ -17,6 +17,9 @@ function run(width,height){
  const sandbox={document,window,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},requestAnimationFrame(){},setInterval(){return 1},clearInterval(){},console,Math,Set,Map};
  vm.createContext(sandbox);
  vm.runInContext(script,sandbox,{timeout:2000});
+ const huntChecks=vm.runInContext(`(()=>{const oldFloor=s.floor,oldCells=s.cells,oldReward=s.lastRewardedFloor;let ok=true;for(let f=1;f<=40;f++){s.floor=f;s.lastRewardedFloor=0;for(let c=0;c<=3;c++){s.cells=c;ok=ok&&(demonHuntActive()===(f%5===0&&c===3))}}s.floor=10;s.cells=3;s.lastRewardedFloor=10;ok=ok&&!demonHuntActive();s.floor=oldFloor;s.cells=oldCells;s.lastRewardedFloor=oldReward;return ok})()`,sandbox);
+ assert.equal(huntChecks,true,'Demon hunt activates only after all cells on every fifth floor');
+
  // Verify the companion has its own draw pass and that ownership survives save/restore.
  const companionChecks=vm.runInContext(`(()=>{
    s.owned=s.owned.filter(id=>id!=='bot');drawCompanion();
