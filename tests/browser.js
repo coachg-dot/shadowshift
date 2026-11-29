@@ -8,6 +8,44 @@ const fs=require('node:fs');
 fs.mkdirSync('test-results',{recursive:true});
 (async()=>{
  const engine=process.env.SHADOWSHIFT_BROWSER==='webkit'?webkit:chromium;
+ // Persistent-profile torture test: close the entire Chromium process after each floor.
+ if(engine===chromium){
+  const os=require('node:os'),path=require('node:path');
+  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'shadowshift-save-'));
+  let context;
+  try{
+   let expected={coins:0,xp:0,clears:0};
+   for(let floor=1;floor<=11;floor++){
+    context=await chromium.launchPersistentContext(profile,{headless:true,args:['--no-sandbox']});
+    const page=context.pages()[0]||await context.newPage();
+    await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
+    assert.equal(await page.locator('#floor').innerText(),String(floor),'Full browser restart: floor '+floor);
+    assert.deepEqual(await page.evaluate(()=>({coins:s.coins,xp:s.xp,clears:s.clears})),expected,'Rewards survive restart');
+    if(floor===11){await context.close();context=null;break}
+    await page.keyboard.press('Enter');
+    if(await page.locator('#bossIntroOverlay').isVisible())await page.locator('#bossIntroStart').click();
+    await page.evaluate(()=>{monsters=[]});
+    for(let i=0;i<3;i++){
+     await page.evaluate(i=>{activeTerminal=i;p={x:terminals[i].x+.5,y:terminals[i].y+.5};openMath()},i);
+     await page.locator('#answers button').getByText(String(await page.evaluate(()=>q.result)),{exact:true}).click();
+     assert.equal(await page.locator('#keys').innerText(),String(i+1));
+    }
+    await page.evaluate(()=>{p={x:exit.x+.5,y:exit.y+.5};clearFloor()});
+    if(floor%5===0){
+     for(let seal=0;seal<(floor===5?2:3);seal++)await page.locator('#answers button').getByText(String(await page.evaluate(()=>q.result)),{exact:true}).click();
+     await page.evaluate(()=>clearFloor());
+    }
+    assert.equal(await page.locator('#winOverlay').isVisible(),true);
+    expected=await page.evaluate(()=>({coins:s.coins,xp:s.xp,clears:s.clears}));
+    assert.equal(expected.clears,floor);
+    if(floor%2===0)await page.locator('#winOverlay button').click();
+    if(floor===3)await page.evaluate(()=>localStorage.setItem('shadowshift_survival_v1','{corrupt'));
+    await context.close();context=null;
+    console.log('Persistent profile: completed floor '+floor+' and closed browser');
+   }
+   console.log('PASS: ten full browser restarts, floors 1–10, rewards and boss gates');
+  }finally{if(context)await context.close();fs.rmSync(profile,{recursive:true,force:true})}
+ }
  const browser=await engine.launch({headless:true,...(engine===chromium?{args:['--no-sandbox']}:{})});
  try{
   for(const viewport of (engine===webkit?[{width:390,height:844},{width:320,height:700}]:[{width:1280,height:800},{width:390,height:844},{width:320,height:700}])){
