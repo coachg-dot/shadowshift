@@ -41,7 +41,19 @@ const crossoverMonsters=[
 {id:'blueblur',name:'Blue Comet',theme:'Speed adventure',cost:300,color:'#358dff',icon:'💨',kind:'speedster'},
 {id:'goldenrunner',name:'Golden Comet',theme:'Speed adventure',cost:520,color:'#ffdd50',icon:'⭐',kind:'goldrunner'},
 {id:'foxtwister',name:'Twin-Tail Flyer',theme:'Speed adventure',cost:380,color:'#ffad49',icon:'🦊',kind:'foxflyer'},
-{id:'shadowrunner',name:'Midnight Runner',theme:'Speed adventure',cost:470,color:'#3c415c',icon:'🌑',kind:'darkrunner'}
+{id:'shadowrunner',name:'Midnight Runner',theme:'Speed adventure',cost:470,color:'#3c415c',icon:'🌑',kind:'darkrunner'},
+{"id":"rushveil","name":"Rush Veil","theme":"Doors-inspired","baseCost":300,"cost":600,"color":"#9096a8","icon":"👁️","kind":"rushveil"},
+{"id":"seekshade","name":"Ink Seeker","theme":"Doors-inspired","baseCost":450,"cost":900,"color":"#424a62","icon":"👁️","kind":"seekshade"},
+{"id":"figurewarden","name":"Silent Figure","theme":"Doors-inspired","baseCost":500,"cost":1000,"color":"#bd7868","icon":"🦴","kind":"figurewarden"},
+{"id":"maskedoutcast","name":"Masked Outcast","theme":"Forsaken-inspired","baseCost":350,"cost":700,"color":"#a5a9b6","icon":"🎭","kind":"maskedoutcast"},
+{"id":"crimsonerror","name":"Crimson Error","theme":"Forsaken-inspired","baseCost":450,"cost":900,"color":"#f04455","icon":"👾","kind":"crimsonerror"},
+{"id":"voidhacker","name":"Void Hacker","theme":"Forsaken-inspired","baseCost":550,"cost":1100,"color":"#65e88b","icon":"💻","kind":"voidhacker"},
+{"id":"pigwatcher","name":"Pink Watcher","theme":"Piggy-inspired","baseCost":300,"cost":600,"color":"#ee9fb4","icon":"🐷","kind":"pigwatcher"},
+{"id":"infectedboar","name":"Infected Boar","theme":"Piggy-inspired","baseCost":400,"cost":800,"color":"#a85b77","icon":"🐗","kind":"infectedboar"},
+{"id":"ironpig","name":"Iron Snout","theme":"Piggy-inspired","baseCost":500,"cost":1000,"color":"#aab6c8","icon":"🤖","kind":"ironpig"},
+{"id":"goldenclockbear","name":"Golden Clockbear","theme":"FNAF-inspired","baseCost":350,"cost":700,"color":"#e6bb54","icon":"🐻","kind":"goldenclockbear"},
+{"id":"piratefox","name":"Phantom Pirate Fox","theme":"FNAF-inspired","baseCost":450,"cost":900,"color":"#d66a49","icon":"🦊","kind":"piratefox"},
+{"id":"nightmarepuppet","name":"Nightmare Puppet","theme":"FNAF-inspired","baseCost":600,"cost":1200,"color":"#c7b9ed","icon":"🎭","kind":"nightmarepuppet"}
 ];
 const masteryRelics=[{id:'orbit',name:'Orbit Phantom',color:'#61e7ff',icon:'🪐',goal:3,topic:'circles'},{id:'cipher',name:'Cipher Wraith',color:'#ff78cb',icon:'🔮',goal:4,topic:'algebra'},{id:'piwarden',name:'Pi Warden',color:'#ffe46c',icon:'⭕',goal:8,topic:'circles'}];
 const holidays=[{id:'turkey',name:'Gobblegeist',label:'Thanksgiving Turkey Monster',icon:'🦃',color:'#d8944c',goal:10,month:10},{id:'santa',name:'Santa Shadow',label:'Christmas Santa Monster',icon:'🎅',color:'#d94b60',goal:20,month:11}];
@@ -248,7 +260,24 @@ break;
 function drawMonsterMotion(m,x,y){const speed=m.alert?10:5,phase=tick*speed+m.phase;ctx.save();ctx.globalAlpha=m.alert?.8:.38;ctx.strokeStyle=m.color;ctx.lineWidth=m.alert?2:1;for(let i=0;i<3;i++){const a=phase*.4+i*Math.PI*2/3,dist=17+Math.sin(phase+i)*3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*dist,y+Math.sin(a)*dist);ctx.lineTo(x+Math.cos(a)*(dist+5),y+Math.sin(a)*(dist+5));ctx.stroke()}ctx.restore()}
 function drawMonsterDetails(m,x,y,festive){ctx.save();if(festive){if(festive.id==='turkey'){ctx.fillStyle='#ad653b';ctx.beginPath();ctx.ellipse(x,y+2,12,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe0a5';ctx.beginPath();ctx.moveTo(x-4,y+3);ctx.lineTo(x+8,y+5);ctx.lineTo(x-4,y+9);ctx.closePath();ctx.fill();ctx.fillStyle='#d74f53';ctx.fillRect(x+6,y+8,3,6);ctx.fillStyle='#fff';ctx.fillRect(x-7,y-4,5,5);ctx.fillRect(x+3,y-4,5,5)}else{ctx.fillStyle='#f8e5db';ctx.beginPath();ctx.ellipse(x,y+7,12,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ed4358';ctx.fillRect(x-11,y-11,22,12);ctx.fillStyle='#fff';ctx.fillRect(x-11,y-12,22,4);ctx.fillStyle='#f6e7e1';ctx.beginPath();ctx.arc(x+13,y-25,5,0,Math.PI*2);ctx.fill()}}else if(m.kind==='stalker'){ctx.strokeStyle='#ffbbdc';ctx.lineWidth=2;for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(x+i*7,y+11);ctx.lineTo(x+i*8+Math.sin(tick*5+i)*3,y+17);ctx.stroke()}ctx.fillStyle='#fca5c9';ctx.fillRect(x-5,y-13,10,3)}else if(m.kind==='wanderer'){ctx.fillStyle='#b2f9ff55';ctx.beginPath();ctx.ellipse(x,y-9,10,4,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#c8ffff88';ctx.beginPath();ctx.arc(x,y,19,Math.PI*.1,Math.PI*.9);ctx.stroke()}else{ctx.strokeStyle='#ffd09c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-12,y+7);ctx.lineTo(x-19,y+14);ctx.moveTo(x+12,y+7);ctx.lineTo(x+19,y+14);ctx.stroke();ctx.fillStyle='#ffe3a7';ctx.fillRect(x-5,y+10,10,3)}ctx.restore()}
 function drawCrossoverMonster(m,skin){const x=m.x*T,y=m.y*T,bob=Math.sin(tick*5+m.phase)*2;ctx.save();ctx.translate(x,y+bob);ctx.shadowColor=skin.color;ctx.shadowBlur=m.alert?17:8;ctx.fillStyle=skin.color;const k=skin.kind;
-if(k==='lemoncat'){
+if(['rushveil','seekshade','figurewarden','maskedoutcast','crimsonerror','voidhacker','pigwatcher','infectedboar','ironpig','goldenclockbear','piratefox','nightmarepuppet'].includes(k)){
+ const pig=['pigwatcher','infectedboar','ironpig'].includes(k),bear=k==='goldenclockbear',fox=k==='piratefox',ghost=k==='rushveil'||k==='seekshade',puppet=k==='nightmarepuppet';
+ ctx.fillStyle=skin.color;ctx.beginPath();ctx.ellipse(0,10,ghost?20:15,19,0,0,Math.PI*2);ctx.fill();
+ if(pig||bear||fox){ctx.beginPath();ctx.arc(-12,-28,8,0,Math.PI*2);ctx.arc(12,-28,8,0,Math.PI*2);ctx.fill()}
+ if(fox){ctx.beginPath();ctx.moveTo(-18,-19);ctx.lineTo(-16,-40);ctx.lineTo(-3,-25);ctx.moveTo(18,-19);ctx.lineTo(16,-40);ctx.lineTo(3,-25);ctx.fill()}
+ ctx.fillStyle=ghost?'#151725':puppet?'#eee8fa':skin.color;ctx.beginPath();ctx.ellipse(0,-13,ghost?22:17,ghost?22:19,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#15131f';ctx.beginPath();ctx.ellipse(-7,-17,5,7,0,0,Math.PI*2);ctx.ellipse(7,-17,5,7,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=k==='voidhacker'?'#80ff9e':'#ff425e';ctx.beginPath();ctx.arc(-7,-17,2.5,0,Math.PI*2);ctx.arc(7,-17,2.5,0,Math.PI*2);ctx.fill();
+ if(pig){ctx.fillStyle=k==='ironpig'?'#66778e':'#f5b8c8';ctx.beginPath();ctx.ellipse(0,-5,10,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#542e42';ctx.fillRect(-5,-7,3,4);ctx.fillRect(2,-7,3,4)}
+ else if(k==='seekshade'){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-13,12,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#17121e';ctx.beginPath();ctx.arc(0,-13,5,0,Math.PI*2);ctx.fill()}
+ else{ctx.strokeStyle='#201727';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-9,-3);ctx.lineTo(0,1);ctx.lineTo(9,-3);ctx.stroke()}
+ if(bear){ctx.fillStyle='#201727';ctx.fillRect(-11,-35,22,5);ctx.fillRect(-7,-44,14,10)}
+ if(k==='figurewarden'){ctx.strokeStyle='#f2c4a1';ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-11,5+i*4);ctx.lineTo(11,5+i*4);ctx.stroke()}}
+ if(k==='crimsonerror'||k==='voidhacker'){ctx.fillStyle=skin.color;for(let i=0;i<5;i++)ctx.fillRect(-25+(i%2)*40, -25+i*10,8,3)}
+ if(puppet){ctx.strokeStyle='#a879d7';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,-10);ctx.lineTo(-7,0);ctx.moveTo(7,-10);ctx.lineTo(7,0);ctx.stroke()}
+ ctx.strokeStyle=skin.color;ctx.lineWidth=6;const step=Math.sin(tick*8+m.phase)*4;ctx.beginPath();ctx.moveTo(-8,19);ctx.lineTo(-10,29+step);ctx.moveTo(8,19);ctx.lineTo(10,29-step);ctx.stroke();
+}
+else if(k==='lemoncat'){
  ctx.strokeStyle='#8dff2e';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(12,8);ctx.bezierCurveTo(30,7,29,-17,17,-15);ctx.stroke();
  ctx.fillStyle='#63e91b';ctx.beginPath();ctx.ellipse(0,7,15,16,0,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#aaff42';ctx.beginPath();ctx.moveTo(-15,-14);ctx.lineTo(-16,-37);ctx.lineTo(-2,-26);ctx.lineTo(2,-26);ctx.lineTo(16,-37);ctx.lineTo(15,-14);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(0,-17,17,0,Math.PI*2);ctx.fill();
