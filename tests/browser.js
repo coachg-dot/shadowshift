@@ -179,7 +179,7 @@ fs.mkdirSync('test-results',{recursive:true});
    if(viewport.width<600)await page.locator('#interactMobile').click();
    else await page.keyboard.press('e');
    assert.equal(await page.locator('#mathOverlay').isVisible(),true,'Mega Cell should open');
-   assert.equal(await page.evaluate(()=>q.topic),'circles');
+   assert.equal(await page.evaluate(()=>q.topic),'integers');
    const megaWrong=await page.evaluate(()=>q.options.find(n=>n!==q.result));
    await page.locator('#answers button').getByText(String(megaWrong),{exact:true}).click();
    assert.equal(await page.locator('#mathOverlay').isVisible(),true,'Mega Cell must remain open after wrong answer');
